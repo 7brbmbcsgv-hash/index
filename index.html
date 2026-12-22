@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>架空プロ野球選手名鑑</title>
+<style>
+:root{--navy:#10233f;--blue:#2463a6;--sky:#eaf2fb;--bg:#f3f6fa;--ink:#172338;--muted:#68778b;--line:#dce4ee;--white:#fff;--green:#16845b;--red:#c33d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}button,input,select{font:inherit}header{background:linear-gradient(135deg,#10233f,#1c4d7c);color:white;padding:22px 18px 18px}header .eyebrow{font-size:11px;letter-spacing:.16em;opacity:.75}header h1{font-size:23px;margin:6px 0 4px}header p{font-size:12px;margin:0;opacity:.8}.wrap{max-width:760px;margin:auto;padding:14px 13px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:21px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;white-space:nowrap;color:var(--muted);font-size:13px}.tab.active{background:var(--navy);border-color:var(--navy);color:white}.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 12px}.section-head h2{font-size:17px;margin:0}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;font-size:13px;cursor:pointer}.btn.secondary{background:#e8eef6;color:var(--navy)}.btn.danger{background:#fff0f1;color:var(--red)}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.player{display:flex;align-items:center;gap:12px;cursor:pointer}.avatar{width:43px;height:43px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0}.player-main{min-width:0;flex:1}.player-main b{display:block;font-size:15px}.player-main small{color:var(--muted);font-size:11px}.tag{display:inline-block;background:#eef3f8;color:#41556d;border-radius:6px;padding:3px 7px;font-size:10px;margin:5px 3px 0 0}.empty{text-align:center;color:var(--muted);padding:35px 12px;background:white;border:1px dashed #cbd6e3;border-radius:15px;font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}.field input,.field select{width:100%;border:1px solid var(--line);background:#fbfcfe;border-radius:9px;padding:10px;color:var(--ink);min-width:0}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.form-actions button{flex:1;min-width:90px}.subhead{font-size:13px;font-weight:750;margin:18px 0 9px;color:var(--navy)}.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.detail-top h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:12px}.record{overflow:auto}.record table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.record th,.record td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}.record th:first-child,.record td:first-child{text-align:left}.record th{color:var(--muted);font-weight:650;background:#f8fafc}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.metric{background:#f5f8fc;border-radius:9px;padding:9px}.metric b{display:block;font-size:16px;color:var(--navy)}.metric span{font-size:10px;color:var(--muted)}.notice{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 2px}.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:10px;background:white}.hidden{display:none!important}.footer{text-align:center;color:#8491a2;font-size:10px;padding:18px}
+.rank{font-weight:900;letter-spacing:.02em}.grade-G{background:#d9e3f0!important;color:#34445a!important}.grade-F{background:#b9d6ed!important;color:#21496b!important}.grade-E{background:#b8e5d1!important;color:#17583e!important}.grade-D{background:#d7e99d!important;color:#49621b!important}.grade-C{background:#ffe58b!important;color:#755300!important}.grade-B{background:#ffbd70!important;color:#713800!important}.grade-A{background:#f28a91!important;color:#651d27!important}
+.annual-ability{overflow-x:auto}.annual-ability table{min-width:900px;width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.annual-ability th,.annual-ability td{padding:8px 7px;text-align:center;border-bottom:1px solid var(--line)}.annual-ability th{background:#f4f7fb;color:#52647a}.annual-ability td:first-child,.annual-ability th:first-child{text-align:left}.mini-grade{display:inline-block;min-width:25px;padding:2px 5px;border-radius:5px;font-weight:900}.mini-action{border:0;background:#e8eef6;color:#183b60;border-radius:7px;padding:5px 8px;font-size:10px;cursor:pointer;margin:0 2px}.mini-action.del{background:#fff0f1;color:var(--red)}.annual-pitch{font-size:10px;color:#53677d;max-width:180px;white-space:normal}.trajectory-mark{display:inline-block;background:#ffe58b;color:#755300;border-radius:6px;padding:3px 7px;font-weight:900;min-width:38px}
+/* モーダル用スタイル */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,35,63,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:1000}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h3{margin:0;font-size:17px;color:var(--navy)}.modal-close{border:0;background:#eef3f8;color:var(--navy);border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer}.pitch-row{display:grid;grid-template-columns:1.2fr .9fr .7fr auto;gap:6px;align-items:center;margin-bottom:7px}.pitch-row select,.pitch-row input{border:1px solid var(--line);border-radius:8px;padding:7px;font-size:12px;background:#fbfcfe;min-width:0}
+@media(max-width:420px){.form-grid{gap:8px}.field input,.field select{padding:10px 8px;font-size:14px}.metric-grid{grid-template-columns:repeat(2,1fr)}.pitch-row{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">MY BASEBALL UNIVERSE</div><h1>架空プロ野球選手名鑑</h1><p>選手登録・年度別成績・能力・通算成績を管理</p></header>
+<div class="wrap">
+<div class="stats"><div class="stat"><b id="playerCount">0</b><span>登録選手</span></div><div class="stat"><b id="hitterCount">0</b><span>野手</span></div><div class="stat"><b id="pitcherCount">0</b><span>投手</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="list">選手一覧</button><button class="tab" data-tab="add">＋ 選手登録</button><button class="tab" data-tab="detail">選手データ</button></nav>
+<section class="panel active" id="list"><div class="section-head"><h2>登録選手</h2><button class="btn" onclick="showTab('add')">＋ 新規登録</button></div><input class="search" id="search" placeholder="選手名・球団で検索" oninput="renderList()"><div id="playerList"></div></section>
+<section class="panel" id="add"><div class="section-head"><h2 id="formTitle">選手を登録</h2></div><div class="card"><div class="form-grid">
+<div class="field full"><label>選手名 *</label><input id="pName" placeholder="例：山田 太郎"></div>
+<div class="field"><label>守備位置 *</label><select id="pPosition"><option>投手</option><option>捕手</option><option>一塁手</option><option>二塁手</option><option>三塁手</option><option>遊撃手</option><option>左翼手</option><option>中堅手</option><option>右翼手</option><option>外野手</option></select></div>
+<div class="field"><label>投打</label><select id="pHand"><option>右投右打</option><option>右投左打</option><option>左投左打</option><option>左投右打</option><option>右投両打</option><option>左投両打</option></select></div>
+<div class="field"><label>ドラフト年度</label><input id="pDraftYear" type="number" placeholder="2026"></div><div class="field"><label>ドラフト時年齢</label><input id="pAge" type="number" min="15" max="60" placeholder="18"></div>
+<div class="field"><label>ドラフト順位</label><input id="pRank" placeholder="1位／育成3位"></div><div class="field"><label>入団球団</label><input id="pTeam" placeholder="例：オリックス"></div>
+<div class="field"><label>背番号</label><input id="pNumber" type="number" placeholder="6"></div><div class="field"><label>引退年度（任意）</label><input id="pRetire" type="number" placeholder="未定"></div>
+</div><div class="form-actions"><button class="btn secondary" onclick="clearPlayerForm()">クリア</button><button class="btn" onclick="savePlayer()">選手を保存</button></div></div><p class="notice">※ 登録した選手はこのブラウザ内に保存されます。</p></section>
+<section class="panel" id="detail"><div id="detailContent"><div class="empty">選手一覧から選手を選ぶと、プロフィールと成績が表示されます。</div></div></section>
+<div class="footer">データはこのブラウザ内に保存されます。ブラウザのデータを消去すると失われる場合があります。</div>
+</div>
+
+<!-- 成績編集モーダル -->
+<div class="modal-backdrop" id="recordModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="recordModalTitle">年度別成績を編集</h3>
+      <button class="modal-close" onclick="closeModal('recordModal')">×</button>
+    </div>
+    <div class="form-grid" id="recordFormFields"></div>
+    <div class="form-actions">
+      <button class="btn secondary" onclick="closeModal('recordModal')">キャンセル</button>
+      <button class="btn" onclick="saveRecordModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 能力編集モーダル -->
+<div class="modal-backdrop" id="abilityModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="abilityModalTitle">年度別能力を編集</h3>
+      <button class="modal-close" onclick="closeModal('abilityModal')">×</button>
+    </div>
+    <div id="abilityFormFields"></div>
+    <div class="form-actions">
+      <button class="btn secondary" onclick="closeModal('abilityModal')">キャンセル</button>
+      <button class="btn" onclick="saveAbilityModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='fictional_baseball_players_v1';
+let players=load(),selected=null,editingPlayer=null,editingRecordYear=null,editingAbilityYear=null;
+const ranks=['G','F','E','D','C','B','A'];
+const pitchDirections=['左','左下','下','右下','右'];
+const hitterKeys=[['ミート','meet'],['パワー','power'],['走力','speed'],['肩力','arm'],['守備力','fielding'],['捕球','catch']];
+const pitcherKeys=[['コントロール','control'],['スタミナ','stamina']];
+const pitchTypes=['ストレート','スライダー','カーブ','シュート','フォーク','SFF','チェンジアップ','シンカー','スクリュー','カットボール','ツーシーム','ナックル','その他'];
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(players));renderStats();renderList()}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='detail')renderDetail()}
+document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+
+function renderStats(){playerCount.textContent=players.length;hitterCount.textContent=players.filter(p=>p.position!=='投手').length;pitcherCount.textContent=players.filter(p=>p.position==='投手').length}
+function renderList(){let q=(search.value||'').toLowerCase(),list=players.filter(p=>(p.name+' '+p.team).toLowerCase().includes(q));playerList.innerHTML=list.length?list.map(p=>`<div class="card player" onclick="openPlayer('${p.id}')"><div class="avatar">${esc(p.name.slice(0,1))}</div><div class="player-main"><b>${esc(p.name)}</b><small>${esc(p.team||'所属未設定')} ・ ${esc(p.position)} ・ ${esc(p.hand||'')}</small><div><span class="tag">${esc(p.draftYear||'年度不明')}年ドラフト</span><span class="tag">${esc(p.rank||'順位未設定')}</span><span class="tag">${(p.records||[]).length}年分の記録</span></div></div><span style="color:#91a0b2">›</span></div>`).join(''):`<div class="empty">${players.length?'該当する選手はいません。':'まだ選手が登録されていません。<br>「選手登録」から最初の選手を追加しましょう。'}</div>`}
+function clearPlayerForm(){editingPlayer=null;['pName','pDraftYear','pAge','pRank','pTeam','pNumber','pRetire'].forEach(id=>document.getElementById(id).value='');pPosition.value='投手';pHand.value='右投右打';formTitle.textContent='選手を登録'}
+function savePlayer(){let name=pName.value.trim();if(!name){alert('選手名を入力してください。');return}let old=players.find(x=>x.id===editingPlayer);let p={...(old||{}),id:editingPlayer||('p'+Date.now()),name,position:pPosition.value,hand:pHand.value,draftYear:pDraftYear.value,age:pAge.value,rank:pRank.value,team:pTeam.value,number:pNumber.value,retire:pRetire.value,records:old?.records||[],salaryHistory:old?.salaryHistory||[],transfers:old?.transfers||[],abilities:old?.abilities||{}};let i=players.findIndex(x=>x.id===p.id);if(i>=0)players[i]=p;else players.push(p);selected=p.id;persist();showTab('detail');clearPlayerForm()}
+function openPlayer(id){selected=id;showTab('detail')}
+function editPlayer(){let p=players.find(x=>x.id===selected);if(!p)return;editingPlayer=p.id;pName.value=p.name;pPosition.value=p.position;pHand.value=p.hand||'右投右打';pDraftYear.value=p.draftYear||'';pAge.value=p.age||'';pRank.value=p.rank||'';pTeam.value=p.team||'';pNumber.value=p.number||'';pRetire.value=p.retire||'';formTitle.textContent='選手情報を編集';showTab('add')}
+function deletePlayer(){if(!confirm('この選手と年度別成績を削除しますか？'))return;players=players.filter(p=>p.id!==selected);selected=null;persist();showTab('list')}
+
+/* 年度別成績の追加・編集・削除（モーダル） */
+function openRecordModal(year=null){
+  let p=players.find(x=>x.id===selected);if(!p)return;
+  p.records=p.records||[];
+  editingRecordYear=year;
+  let existing=year?p.records.find(r=>String(r.year)===String(year)):null;
+  let pit=existing?existing.type==='pitcher':p.position==='投手';
+  let fields=pit?['games','starts','wins','losses','saves','holds','ipOuts','runs','er','hits','hr','so','bb','hbp']:['games','pa','ab','hits','doubles','triples','hr','rbi','runs','bb','so','sb','hbp','sf'];
+  let labels=pit?['登板','先発','勝利','敗戦','セーブ','ホールド','投球回（アウト数）','失点','自責点','被安打','被本塁打','奪三振','与四球','与死球']:['試合','打席','打数','安打','二塁打','三塁打','本塁打','打点','得点','四球','三振','盗塁','死球','犠飛'];
+  recordModalTitle.textContent=existing?`${existing.year}年の成績を編集`:'年度別成績を追加';
+  let html=`<div class="field full"><label>年度（西暦4桁） *</label><input id="rf_year" type="number" value="${existing?esc(existing.year):''}" ${existing?'readonly':''} placeholder="例：2027"></div>`;
+  fields.forEach((f,i)=>{
+    html+=`<div class="field"><label>${labels[i]}</label><input id="rf_${f}" type="number" min="0" value="${existing?(existing[f]??0):0}"></div>`;
+  });
+  recordFormFields.innerHTML=html;
+  openModal('recordModal');
+}
+function saveRecordModal(){
+  let p=players.find(x=>x.id===selected);if(!p)return;
+  let year=document.getElementById('rf_year').value.trim();
+  if(!/^\d{4}$/.test(year)){alert('年度は西暦4桁で入力してください。');return}
+  let existing=editingRecordYear?p.records.find(r=>String(r.year)===String(editingRecordYear)):null;
+  if(!existing && p.records.some(r=>String(r.year)===year)){alert('その年度の成績は既にあります。');return}
+  let pit=existing?existing.type==='pitcher':p.position==='投手';
+  let fields=pit?['games','starts','wins','losses','saves','holds','ipOuts','runs','er','hits','hr','so','bb','hbp']:['games','pa','ab','hits','doubles','triples','hr','rbi','runs','bb','so','sb','hbp','sf'];
+  let d={...(existing||{}),year,type:pit?'pitcher':'hitter'};
+  for(let f of fields){
+    let v=document.getElementById('rf_'+f).value.trim();
+    if(v===''||!Number.isFinite(Number(v))||Number(v)<0){alert('0以上の数値を入力してください。');return}
+    d[f]=Number(v);
+  }
+  if(existing){
+    let idx=p.records.findIndex(r=>String(r.year)===String(editingRecordYear));
+    p.records[idx]=d;
+  }else{
+    p.records.push(d);
+  }
+  p.records.sort((a,b)=>a.year.localeCompare(b.year));
+  closeModal('recordModal');persist();renderDetail();
+}
+function deleteRecord(year){
+  let p=players.find(x=>x.id===selected);if(!p)return;
+  if(!confirm(`${year}年の成績（と能力）を削除しますか？`))return;
+  p.records=(p.records||[]).filter(r=>String(r.year)!==String(year));
+  persist();renderDetail();
+}
+
+/* 年度別能力の編集（モーダル） */
+let draftPitches=[];
+function editYearAbilities(year){
+  let p=players.find(x=>x.id===selected);if(!p)return;
+  let r=p.records.find(x=>String(x.year)===String(year));if(!r)return;
+  editingAbilityYear=year;
+  let a=r.abilities||{};
+  draftPitches=(a.pitches||[]).map(x=>({...x}));
+  abilityModalTitle.textContent=`${year}年の能力を編集`;
+  let rankOptions=(val)=>ranks.map(rk=>`<option value="${rk}" ${(val||'C')===rk?'selected':''}>${rk}</option>`).join('');
+  let html=`<div class="subhead" style="margin-top:4px">野手能力</div><div class="form-grid">
+    <div class="field"><label>弾道（1〜4）</label><select id="af_trajectory">${[1,2,3,4].map(n=>`<option value="${n}" ${Number(a.trajectory||2)===n?'selected':''}>${n}</option>`).join('')}</select></div>
+    ${hitterKeys.map(([l,k])=>`<div class="field"><label>${l}</label><select id="af_${k}">${rankOptions(a[k])}</select></div>`).join('')}
+  </div>
+  <div class="subhead">投手能力</div><div class="form-grid">
+    <div class="field"><label>球速（100〜170 km/h）</label><input id="af_pitchSpeed" type="number" min="100" max="170" value="${a.pitchSpeed||145}"></div>
+    ${pitcherKeys.map(([l,k])=>`<div class="field"><label>${l}</label><select id="af_${k}">${rankOptions(a[k])}</select></div>`).join('')}
+  </div>
+  <div class="subhead" style="display:flex;justify-content:space-between;align-items:center">変化球<button type="button" class="mini-action" onclick="addPitchRow()">＋ 変化球を追加</button></div>
+  <div id="pitchRows"></div>`;
+  abilityFormFields.innerHTML=html;
+  renderPitchRows();
+  openModal('abilityModal');
+}
+function renderPitchRows(){
+  let el=document.getElementById('pitchRows');
+  if(!draftPitches.length){el.innerHTML='<div class="muted" style="padding:6px 0">変化球は未登録です。</div>';return}
+  el.innerHTML=draftPitches.map((pt,i)=>`<div class="pitch-row">
+    <select onchange="draftPitches[${i}].type=this.value">${pitchTypes.map(t=>`<option ${pt.type===t?'selected':''}>${t}</option>`).join('')}</select>
+    <select onchange="draftPitches[${i}].direction=this.value">${pitchDirections.map(d=>`<option ${pt.direction===d?'selected':''}>${d}</option>`).join('')}</select>
+    <select onchange="draftPitches[${i}].amount=Number(this.value)">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${Number(pt.amount)===n?'selected':''}>変化 ${n}</option>`).join('')}</select>
+    <button type="button" class="mini-action del" onclick="removePitchRow(${i})">削除</button>
+  </div>`).join('');
+}
+function addPitchRow(){
+  if(draftPitches.length>=8){alert('変化球は最大8個までです。');return}
+  draftPitches.push({type:'スライダー',direction:'右下',amount:4});
+  renderPitchRows();
+}
+function removePitchRow(i){draftPitches.splice(i,1);renderPitchRows()}
+function saveAbilityModal(){
+  let p=players.find(x=>x.id===selected);if(!p)return;
+  let r=p.records.find(x=>String(x.year)===String(editingAbilityYear));if(!r)return;
+  let speed=Number(document.getElementById('af_pitchSpeed').value);
+  if(!Number.isFinite(speed)||speed<100||speed>170){alert('球速は100〜170で入力してください。');return}
+  let a={trajectory:Number(document.getElementById('af_trajectory').value),pitchSpeed:speed,pitches:draftPitches.map(x=>({...x}))};
+  hitterKeys.forEach(([,k])=>a[k]=document.getElementById('af_'+k).value);
+  pitcherKeys.forEach(([,k])=>a[k]=document.getElementById('af_'+k).value);
+  r.abilities=a;
+  closeModal('abilityModal');persist();renderDetail();
+}
+
+function addSalary(){let p=players.find(x=>x.id===selected);if(!p)return;let y=prompt('年俸の年度（例：2027）');if(!y)return;let a=prompt('年俸を万円単位で入力（例：5000）');if(a===null||a.trim()===''||!Number.isFinite(Number(a))||Number(a)<0)return alert('0以上の数値を入力してください。');p.salaryHistory=p.salaryHistory||[];p.salaryHistory=p.salaryHistory.filter(x=>x.year!==y);p.salaryHistory.push({year:y,amount:Number(a)});persist();renderDetail()}
+function deleteSalary(y){let p=players.find(x=>x.id===selected);if(!p)return;p.salaryHistory=(p.salaryHistory||[]).filter(x=>x.year!==y);persist();renderDetail()}
+function addTransfer(){let p=players.find(x=>x.id===selected);if(!p)return;let year=prompt('移籍・契約の年度（例：2030）');if(!year)return;let kind=prompt('種類（FA／トレード／自由契約／戦力外／その他）','トレード');if(!kind)return;let from=prompt('移籍前の球団名（任意）',p.team||'')||'',to=prompt('移籍後の球団名（任意）')||'',note=prompt('補足（任意）')||'';p.transfers=p.transfers||[];p.transfers.push({year,kind,from,to,note});if(to)p.team=to;persist();renderDetail()}
+function deleteTransfer(idx){let p=players.find(x=>x.id===selected);if(!p)return;p.transfers.splice(idx,1);persist();renderDetail()}
+
+function fmt(n,d=3){return Number(n).toFixed(d).replace(/^0\./,'.')}
+function ipText(o){return Math.floor(o/3)+'.'+(o%3)}
+function metrics(r){if(r.type==='pitcher'){let inn=r.ipOuts/3;return {era:inn?fmt(r.er*9/inn,2):'—',whip:inn?fmt((r.hits+r.bb)/inn,2):'—',k9:inn?fmt(r.so*9/inn,2):'—',bb9:inn?fmt(r.bb*9/inn,2):'—',ra9:inn?fmt(r.runs*9/inn,2):'—'}}let avg=r.ab?fmt(r.hits/r.ab):'.000',obp=(r.ab+r.bb+r.hbp+r.sf)?fmt((r.hits+r.bb+r.hbp)/(r.ab+r.bb+r.hbp+r.sf)):'.000',singles=r.hits-r.doubles-r.triples-r.hr,tb=singles+2*r.doubles+3*r.triples+4*r.hr,slg=r.ab?fmt(tb/r.ab):'.000';return {avg,obp,slg,ops:fmt(Number(obp)+Number(slg)),iso:r.ab?fmt(tb/r.ab-r.hits/r.ab):'.000'}}
+function totals(records,type){let keys=type==='pitcher'?['games','starts','wins','losses','saves','holds','ipOuts','runs','er','hits','hr','so','bb','hbp']:['games','pa','ab','hits','doubles','triples','hr','rbi','runs','bb','so','sb','hbp','sf'];let t={year:'通算',type};keys.forEach(k=>t[k]=records.reduce((s,r)=>s+(r[k]||0),0));return t}
+function gradeClass(v){return ranks.includes(v)?'grade-'+v:''}
+function trajectoryMark(v){let n=Number(v)||0;let arrows={1:'→',2:'↗',3:'↗',4:'↑'};return n?`<span class="trajectory-mark">${arrows[n]} ${n}</span>`:'—'}
+function annualAbilitiesHTML(p,rs){
+  let cols=['弾道','ミート','パワー','走力','肩力','守備','捕球','球速','コントロール','スタミナ','変化球'];
+  return `<div class="subhead">年度別能力</div><div class="card"><p class="notice" style="margin-top:0">野手・投手どちらも、基礎能力と投手能力を年度別に設定・変更できます。</p><div class="annual-ability"><table><thead><tr><th>年度</th>${cols.map(x=>`<th>${x}</th>`).join('')}<th>編集</th></tr></thead><tbody>${rs.length?rs.map(r=>{let a=r.abilities||{};return `<tr><td>${esc(r.year)}</td><td>${trajectoryMark(a.trajectory)}</td>${hitterKeys.map(([l,k])=>`<td><span class="mini-grade ${gradeClass(a[k])}">${a[k]||'—'}</span></td>`).join('')}<td>${a.pitchSpeed?a.pitchSpeed+'km/h':'—'}</td><td><span class="mini-grade ${gradeClass(a.control)}">${a.control||'—'}</span></td><td><span class="mini-grade ${gradeClass(a.stamina)}">${a.stamina||'—'}</span></td><td class="annual-pitch">${(a.pitches||[]).map(x=>esc(x.type)+' '+esc(x.direction)+' '+x.amount).join('／')||'—'}</td><td><button class="mini-action" onclick="editYearAbilities('${esc(r.year)}')">能力設定</button></td></tr>`}).join(''):`<tr><td colspan="${cols.length+2}">年度成績を登録すると、ここに年度別能力を追加できます。</td></tr>`}</tbody></table></div></div>`;
+}
+function renderDetail(){
+  let p=players.find(x=>x.id===selected),el=detailContent;
+  if(!p){el.innerHTML='<div class="empty">選手一覧から選んでください。</div>';return}
+  p.records=p.records||[];
+  let pit=p.position==='投手',rs=[...p.records].sort((a,b)=>a.year.localeCompare(b.year)),t=totals(rs,pit?'pitcher':'hitter'),m=metrics(t);
+  let metricHTML=pit?`<div class="metric-grid"><div class="metric"><b>${m.era}</b><span>通算防御率</span></div><div class="metric"><b>${m.whip}</b><span>WHIP</span></div><div class="metric"><b>${m.k9}</b><span>K/9</span></div><div class="metric"><b>${m.bb9}</b><span>BB/9</span></div><div class="metric"><b>${m.ra9}</b><span>失点率</span></div></div>`:`<div class="metric-grid"><div class="metric"><b>${m.avg}</b><span>通算打率</span></div><div class="metric"><b>${m.obp}</b><span>出塁率</span></div><div class="metric"><b>${m.slg}</b><span>長打率</span></div><div class="metric"><b>${m.ops}</b><span>OPS</span></div><div class="metric"><b>${m.iso}</b><span>ISO</span></div></div>`;
+  let headers=pit?['年度','登板','先発','勝','敗','S','H','投球回','失点','自責','被安打','被本塁打','奪三振','四球','防御率','WHIP','操作']:['年度','試合','打席','打数','安打','二塁打','三塁打','本塁打','打点','得点','四球','三振','盗塁','打率','出塁率','長打率','OPS','操作'];
+  function row(r){
+    let ops=`<td><button class="mini-action" onclick="openRecordModal('${esc(r.year)}')">編集</button><button class="mini-action del" onclick="deleteRecord('${esc(r.year)}')">削除</button></td>`;
+    if(pit){let z=metrics(r);return `<tr><td>${esc(r.year)}</td><td>${r.games}</td><td>${r.starts}</td><td>${r.wins}</td><td>${r.losses}</td><td>${r.saves}</td><td>${r.holds}</td><td>${ipText(r.ipOuts)}</td><td>${r.runs}</td><td>${r.er}</td><td>${r.hits}</td><td>${r.hr}</td><td>${r.so}</td><td>${r.bb}</td><td>${z.era}</td><td>${z.whip}</td>${ops}</tr>`}
+    let z=metrics(r);return `<tr><td>${esc(r.year)}</td><td>${r.games}</td><td>${r.pa}</td><td>${r.ab}</td><td>${r.hits}</td><td>${r.doubles}</td><td>${r.triples}</td><td>${r.hr}</td><td>${r.rbi}</td><td>${r.runs}</td><td>${r.bb}</td><td>${r.so}</td><td>${r.sb}</td><td>${z.avg}</td><td>${z.obp}</td><td>${z.slg}</td><td>${z.ops}</td>${ops}</tr>`;
+  }
+  el.innerHTML=`<div class="card"><div class="detail-top"><div><h2>${esc(p.name)}</h2><div class="muted">${esc(p.team||'所属未設定')} ・ ${esc(p.position)} ・ ${esc(p.hand||'')}</div><div><span class="tag">${esc(p.draftYear||'—')}年ドラフト</span><span class="tag">${esc(p.age||'—')}歳</span><span class="tag">${esc(p.rank||'順位未設定')}</span>${p.number?`<span class="tag">背番号 ${esc(p.number)}</span>`:''}${p.retire?`<span class="tag">${esc(p.retire)}年引退</span>`:''}</div></div><button class="btn secondary" onclick="editPlayer()">編集</button></div><div class="form-actions"><button class="btn" onclick="openRecordModal()">＋ 年度成績を追加</button><button class="btn secondary" onclick="addSalary()">年俸を記録</button><button class="btn secondary" onclick="addTransfer()">移籍を記録</button><button class="btn danger" onclick="deletePlayer()">削除</button></div></div><div class="subhead">通算成績・指標</div><div class="card"><div class="record"><table><tbody>${pit?`<tr><th>登板</th><td>${t.games}</td><th>勝敗</th><td>${t.wins}勝${t.losses}敗</td><th>投球回</th><td>${ipText(t.ipOuts)}</td></tr><tr><th>セーブ</th><td>${t.saves}</td><th>ホールド</th><td>${t.holds}</td><th>奪三振</th><td>${t.so}</td></tr>`:`<tr><th>試合</th><td>${t.games}</td><th>打席</th><td>${t.pa}</td><th>打数</th><td>${t.ab}</td></tr><tr><th>安打</th><td>${t.hits}</td><th>本塁打</th><td>${t.hr}</td><th>打点</th><td>${t.rbi}</td></tr>`}</tbody></table></div>${metricHTML}</div><div class="subhead">年度別成績</div><div class="card record">${rs.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rs.map(row).join('')}</tbody></table>`:'<div class="empty">まだ年度別成績がありません。</div>'}</div>${annualAbilitiesHTML(p,rs)}<div class="subhead">年俸推移</div><div class="card record">${(p.salaryHistory||[]).length?`<table><thead><tr><th>年度</th><th>年俸（万円）</th><th>操作</th></tr></thead><tbody>${[...p.salaryHistory].sort((a,b)=>a.year.localeCompare(b.year)).map(x=>`<tr><td>${esc(x.year)}</td><td>${Number(x.amount).toLocaleString()}万円</td><td><button class="mini-action del" onclick="deleteSalary('${esc(x.year)}')">削除</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">年俸の記録はありません。</div>'}</div><div class="subhead">移籍・契約履歴</div><div class="card">${(p.transfers||[]).length?[...p.transfers].map((x,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.year)}年：${esc(x.kind)}</b><div class="muted">${esc(x.from||'')} ${x.to?'→ '+esc(x.to):''} ${x.note?'／ '+esc(x.note):''}</div></div><button class="mini-action del" onclick="deleteTransfer(${i})">削除</button></div>`).join(''):'<div class="empty">移籍履歴はありません。</div>'}</div><p class="notice">投手の投球回はアウト数で入力します（6回2/3＝20アウト）。防御率は自責点、失点率は失点から計算します。</p>`;
+}
+renderStats();renderList();
+</script>
+</body>
+</html>
